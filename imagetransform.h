@@ -11,6 +11,7 @@
 #include <QHBoxLayout>
 #include <QVBoxLayout>
 #include <QImage>
+#include <QFileDialog>
 class ImageTransform : public QWidget
 {
     Q_OBJECT
@@ -23,6 +24,7 @@ public:
     QCheckBox   *hCheckBox;
     QCheckBox   *vCheckBox;
     QPushButton *mirrorButton;
+    QPushButton *saveButton;
     QDial       *rotateDial;
     QSpacerItem *vSpacer;
     QHBoxLayout *mainLayout;
@@ -34,5 +36,6 @@ public:
 private slots:
     void mirroredImage();
     void rotatedImage();
+    void saveImage();
 };
 #endif // IMAGETRANSFORM_H
