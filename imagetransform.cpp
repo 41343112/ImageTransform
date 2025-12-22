@@ -74,11 +74,19 @@ void ImageTransform::rotatedImage()
 
 void ImageTransform::saveImage()
 {
-    if (dstImg.isNull())
+    QImage imageToSave;
+    
+    if (!dstImg.isNull())
     {
-        if (srcImg.isNull())
-            return;
-        dstImg = srcImg;
+        imageToSave = dstImg;
+    }
+    else if (!srcImg.isNull())
+    {
+        imageToSave = srcImg;
+    }
+    else
+    {
+        return;
     }
     
     QString fileName = QFileDialog::getSaveFileName(this, 
@@ -88,6 +96,9 @@ void ImageTransform::saveImage()
     
     if (!fileName.isEmpty())
     {
-        dstImg.save(fileName);
+        if (!imageToSave.save(fileName))
+        {
+            // Save failed - could add error message here if needed
+        }
     }
 }
