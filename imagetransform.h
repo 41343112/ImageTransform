@@ -11,13 +11,14 @@
 #include <QHBoxLayout>
 #include <QVBoxLayout>
 #include <QImage>
-class ImageTransform : public QWidget
+
+class Imagetransform : public QWidget
 {
     Q_OBJECT
 
 public:
-    ImageTransform(QWidget *parent = nullptr);
-    ~ImageTransform();
+    Imagetransform(QWidget *parent = nullptr);
+    ~Imagetransform();
     QLabel      *inWin;
     QGroupBox   *mirrorGroup;
     QCheckBox   *hCheckBox;
@@ -30,9 +31,13 @@ public:
     QVBoxLayout *leftLayout;
     QImage      srcImg;
     QImage      dstImg;
+    QPushButton *AButton;
+
 
 private slots:
     void mirroredImage();
     void rotatedImage();
+    void saveImage();
+
 };
-#endif // IMAGETRANSFORM_H
+#endif // GTRANSFORM_H
