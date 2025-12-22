@@ -18,6 +18,10 @@ groupLayout->addWidget (hCheckBox);
 groupLayout->addWidget (vCheckBox);
 groupLayout->addWidget (mirrorButton);
 leftLayout->addWidget (mirrorGroup);
+
+saveButton = new QPushButton (QStringLiteral("儲存"), this);
+leftLayout->addWidget (saveButton);
+
 rotateDial = new QDial(this);
 rotateDial->setNotchesVisible(true);
 vSpacer = new QSpacerItem(20, 58, QSizePolicy::Minimum,QSizePolicy::Expanding);
@@ -40,6 +44,7 @@ if (srcImg.isNull())
 mainLayout->addWidget (inWin);
 connect (mirrorButton, SIGNAL(clicked()),this, SLOT (mirroredImage()));
 connect (rotateDial, SIGNAL (valueChanged(int)), this, SLOT (rotatedImage()));
+connect (saveButton, SIGNAL(clicked()), this, SLOT(saveImage()));
 
 }
 
@@ -65,4 +70,35 @@ void ImageTransform::rotatedImage()
     tran.rotate (angle);
     dstImg = srcImg.transformed(tran);
     inWin->setPixmap (QPixmap:: fromImage (dstImg));
+}
+
+void ImageTransform::saveImage()
+{
+    QImage imageToSave;
+    
+    if (!dstImg.isNull())
+    {
+        imageToSave = dstImg;
+    }
+    else if (!srcImg.isNull())
+    {
+        imageToSave = srcImg;
+    }
+    else
+    {
+        return;
+    }
+    
+    QString fileName = QFileDialog::getSaveFileName(this, 
+        QStringLiteral("儲存圖像"),
+        "",
+        QStringLiteral("Images (*.png *.jpg *.bmp)"));
+    
+    if (!fileName.isEmpty())
+    {
+        if (!imageToSave.save(fileName))
+        {
+            // Save failed - could add error message here if needed
+        }
+    }
 }
